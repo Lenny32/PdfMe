@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PdfMe HTML Sample</title>
+  <style>
+    /* This whole style block is ignored by design — no CSS engine in v1. */
+    body { font-family: "Comic Sans MS"; }
+  </style>
+  <script>console.log("scripts are dropped too");</script>
+</head>
+<body>
+  <h1>PdfMe HTML Sample Document</h1>
+  <p>
+    This document exercises the <b>HTML</b> front-end. Same layout engine and
+    PDF writer as the Markdown converter — <i>zero dependencies</i>, pure C#.
+  </p>
+
+  <h2>Inline styles</h2>
+  <p>
+    Text can be <b>bold</b>, <strong>strong</strong>, <i>italic</i>, <em>emphasized</em>,
+    <u>underlined</u>, <s>struck</s>, <del>deleted</del>, or <code>inline_code()</code>.
+    Links are clickable: <a href="https://spec.commonmark.org">a link with <b>bold</b> inside</a>.
+    Entities: caf&eacute;, &copy; 2026, &euro;42, A&lt;B&amp;C, &frac12; price&hellip;<br>
+    That was a &lt;br&gt; hard break.
+  </p>
+
+  <h2>Lists</h2>
+  <ul>
+    <li>Alpha</li>
+    <li>Beta
+      <ul><li>Beta one</li><li>Beta two (implied closes)</li></ul>
+    </li>
+    <li>Gamma</li>
+  </ul>
+  <ol start="10">
+    <li>ten
+    <li>eleven — note the unclosed &lt;li&gt; tags in the source
+    <li>twelve
+  </ol>
+
+  <h2>Quote</h2>
+  <blockquote>
+    <p>The quick brown fox jumps over the lazy dog.</p>
+    <blockquote><p>Nested quote with its own bar.</p></blockquote>
+    <p>Back to the outer level, with <b>bold</b> inside.</p>
+  </blockquote>
+
+  <h2>Code</h2>
+  <pre><code class="language-csharp">// Preformatted block: whitespace preserved verbatim
+public static byte[] Convert(string html, PdfOptions? options = null)
+{
+    var (blocks, title) = HtmlConverter.Convert(html);
+    return PdfPipeline.Render(blocks, opt, title);
+}</code></pre>
+
+  <h2>Tables</h2>
+  <table>
+    <thead>
+      <tr><th>Feature</th><th align="center">Status</th><th align="right">Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Headings</td><td align="center">done</td><td align="right">h1–h6</td></tr>
+      <tr><td>Tables</td><td align="center">done</td><td align="right">thead, align attr, style text-align</td></tr>
+      <tr><td>A cell with quite a lot of content that will need to wrap onto several lines</td>
+          <td align="center">done</td><td align="right">wraps</td></tr>
+    </tbody>
+  </table>
+  <p>And a headerless table (no <code>th</code>): rendered without header styling.</p>
+  <table>
+    <tr><td>plain</td><td>cells</td></tr>
+    <tr><td>no bold</td><td>no gray band</td></tr>
+  </table>
+
+  <h2>Images</h2>
+  <p>A real JPEG from disk:</p>
+  <p><img src="DuckUnicorn.jpg" alt="duck unicorn"></p>
+  <p>A missing image falls back to alt text: <img src="nope.png" alt="this image does not exist"></p>
+
+  <hr>
+  <div>
+    <p>
+      This final paragraph lives inside a <code>&lt;div&gt;</code> (grouping only) and shows
+      that malformed HTML is tolerated: the next bold tag is never closed. <b>The document
+      still renders and the PDF stays valid.
+    </p>
+  </div>
+</body>
+</html>

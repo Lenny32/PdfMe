@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/PdfMe.Demo/PdfMe.Demo.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/PdfMe/PdfMe.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PdfMe.Tests/PdfMe.Tests.csproj" />
+  </Folder>
+</Solution>
